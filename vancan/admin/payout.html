@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VanCan - Admin Payout Audit</title>
+</head>
+<body>
+    <h1>Payout Audit (SIMULATED)</h1>
+    <div id="payout-container">
+        <p>Total Redeemed: <span id="total">0</span>¢</p>
+        <p>Canner Share (69%): <span id="canner-share">0</span>¢</p>
+        <p>Driver Share (21%): <span id="driver-share">0</span>¢</p>
+        <p>VanCan Fee (10%): <span id="vancan-share">0</span>¢</p>
+    </div>
+    <script>
+        // Data precomputed by Rust split_payout logic
+        // Identical numbers to Canner and Driver views
+        const payout = {
+            total: 1000,
+            canner: 690,
+            driver: 210,
+            vancan: 100
+        };
+        document.getElementById('total').textContent = payout.total;
+        document.getElementById('canner-share').textContent = payout.canner;
+        document.getElementById('driver-share').textContent = payout.driver;
+        document.getElementById('vancan-share').textContent = payout.vancan;
+    </script>
+</body>
+</html>

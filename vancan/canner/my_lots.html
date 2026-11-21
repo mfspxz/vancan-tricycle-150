@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VanCan - My Lots</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .lot-card { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; border-radius: 4px; }
+        .status { font-weight: bold; }
+        .payout-box { background: #f9f9f9; padding: 10px; margin-top: 10px; border-left: 4px solid #2ecc71; }
+        .simulated-label { color: #e67e22; font-size: 0.8em; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>My Lots</h1>
+    <div id="lots-container">Loading lots...</div>
+
+    <script>
+        // Simulation data - payout numbers are PRECOMPUTED by split_payout (Rust).
+        // The UI never re-implements payout math (locked rule: money math
+        // lives in exactly ONE place). In production these values come from
+        // the backend; here they are hardcoded from split_payout's output.
+        const SIMULATED_LOTS = [
+            {
+                id: "LOT-001",
+                status: "Completed",
+                total_deposit_cents: 1000, // $10.00
+                canner_cents: 690, // split_payout(1000).canner
+                is_simulated: true
+            },
+            {
+                id: "LOT-002",
+                status: "In Transit",
+                total_deposit_cents: 480, // $4.80
+                canner_cents: 331, // split_payout(480).canner
+                is_simulated: true
+            },
+            {
+                id: "LOT-003",
+                status: "Pending",
+                total_deposit_cents: 0,
+                canner_cents: 0,
+                is_simulated: true
+            }
+        ];
+
+        function formatMoney(cents) {
+            return `$${(cents / 100).toFixed(2)}`;
+        }
+
+        function renderLots() {
+            const container = document.getElementById('lots-container');
+            container.innerHTML = '';
+
+            SIMULATED_LOTS.forEach(lot => {
+                const cannerCents = lot.canner_cents;
+                const card = document.createElement('div');
+                card.className = 'lot-card';
+                
+                card.innerHTML = `
+                    <div>
+                        <strong>Lot ID: ${lot.id}</strong> 
+                        <span class="simulated-label">SIMULATED</span>
+                    </div>
+                    <div>Status: <span class="status">${lot.status}</span></div>
+                    ${lot.total_deposit_cents > 0 ? `
+                        <div class="payout-box">
+                            <div>Total Redeemed: ${formatMoney(lot.total_deposit_cents)}</div>
+                            <div><strong>You get 69% = ${formatMoney(cannerCents)}</strong></div>
+                        </div>
+                    ` : '<div>No payout calculated yet.</div>'}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.onload = renderLots;
+    </script>
+</body>
+</html>

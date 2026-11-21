@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VanCan Driver Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; max-width: 700px; margin: auto; }
+        .card { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        .status { font-weight: bold; color: #555; }
+        button { padding: 10px 20px; cursor: pointer; margin-right: 8px; }
+        button:disabled { cursor: not-allowed; opacity: 0.5; }
+        .sim-label { color: blue; font-size: 0.8em; font-weight: bold; }
+        .lot-row { display: flex; justify-content: space-between; align-items: center; }
+    </style>
+</head>
+<body>
+    <h1>Driver Dashboard <span class="sim-label">(SIMULATED)</span></h1>
+
+    <h2>Available Lots</h2>
+    <div id="lots-list">Loading lots...</div>
+
+    <h2>Current Lot</h2>
+    <div class="card" id="current-lot">
+        <p>No lot accepted yet. Accept a lot above to start.</p>
+    </div>
+
+    <script>
+        // Simulation data - in production this comes from the backend.
+        const SIMULATED_LOTS = [
+            { id: "LOT-001", distance_km: 2.3, bag_estimate: 40, pickup_window: "morning", status: "LOT_POSTED", is_simulated: true },
+            { id: "LOT-002", distance_km: 5.1, bag_estimate: 25, pickup_window: "afternoon", status: "LOT_POSTED", is_simulated: true },
+            { id: "LOT-003", distance_km: 8.7, bag_estimate: 60, pickup_window: "evening", status: "LOT_POSTED", is_simulated: true }
+        ];
+        let acceptedLot = null;
+
+        function renderLots() {
+            const container = document.getElementById('lots-list');
+            container.innerHTML = '';
+            SIMULATED_LOTS.forEach(lot => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.innerHTML = `
+                    <div class="lot-row">
+                        <div>
+                            <strong>${lot.id}</strong> | distance ${lot.distance_km} km |
+                            bag estimate ${lot.bag_estimate} | pickup ${lot.pickup_window} |
+                            status <span class="status">${lot.status}</span> <span class="sim-label">SIMULATED</span>
+                        </div>
+                        <button onclick="acceptLot('${lot.id}')" ${acceptedLot ? 'disabled' : ''}>Accept</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function acceptLot(lotId) {
+            // Accepting 1 lot locks it; accepting a 2nd is denied (oracle gate 201).
+            if (acceptedLot) {
+                alert("SIMULATED DENY: you already have an active lot (" + acceptedLot + "). Finish it first.");
+                return;
+            }
+            acceptedLot = lotId;
+            const lot = SIMULATED_LOTS.find(l => l.id === lotId);
+            lot.status = "DRIVER_ASSIGNED";
+            console.log("SIMULATED: accepted lot " + lotId);
+            renderLots();
+            renderCurrent();
+        }
+
+        function renderCurrent() {
+            const el = document.getElementById('current-lot');
+            if (!acceptedLot) {
+                el.innerHTML = "<p>No lot accepted yet. Accept a lot above to start.</p>";
+                return;
+            }
+            const lot = SIMULATED_LOTS.find(l => l.id === acceptedLot);
+            el.innerHTML = `
+                <p>Lot: <strong>${lot.id}</strong> | Status: <span class="status" id="lot-status">${lot.status}</span> <span class="sim-label">SIMULATED</span></p>
+                <button id="btn-pickup" onclick="markPickedUp()">Mark PICKED_UP</button>
+                <button id="btn-delivered" onclick="goReceipt()">Enter Depot Receipt</button>
+            `;
+        }
+
+        function markPickedUp() {
+            // SIMULATED: in production this calls the state machine (DRIVER_ASSIGNED -> PICKED_UP).
+            const lot = SIMULATED_LOTS.find(l => l.id === acceptedLot);
+            lot.status = "PICKED_UP";
+            console.log("SIMULATED: lot " + acceptedLot + " marked PICKED_UP");
+            document.getElementById('lot-status').innerText = "PICKED_UP";
+            document.getElementById('btn-pickup').disabled = true;
+            alert("SIMULATED: Lot marked as PICKED_UP");
+        }
+
+        function goReceipt() {
+            window.location.href = 'depot_receipt.html?lot=' + acceptedLot;
+        }
+
+        renderLots();
+    </script>
+</body>
+</html>

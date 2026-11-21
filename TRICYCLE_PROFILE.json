@@ -1,0 +1,64 @@
+{
+    "app": "lucidota-gis",
+    "app_name": "Tricycle GIS",
+    "app_path": "~/workspace/gis",
+    "constraints": {
+        "no_bags": true,
+        "no_cans": true,
+        "no_depots": true,
+        "no_payouts": true,
+        "no_vancan": true
+    },
+    "existing_app_mirror": {
+        "battery": null,
+        "data_sources": [
+            "sites/saltspring/data/places.geojson",
+            "sites/saltspring/data/ferry_routes.geojson",
+            "sites/saltspring/data/roads.geojson",
+            "OSM basemap tiles (https://tile.openstreetmap.org/{z}/{x}/{y}.png)",
+            "catalogued Geofabrik BC extract (mirror success UNKNOWN)"
+        ],
+        "grade": "proxy 0..1 estimated from leg length ((d / max_leg_m).min(1.0) * 0.5) \u2014 NOT real elevation data",
+        "grade_multiplier": 3.0,
+        "highway_rules": null,
+        "max_speed_kmh": null,
+        "max_weight_kg": null,
+        "max_width_m": null,
+        "note": "Task 084: mirrors the EXISTING app's profile, verified by direct read 2026-11-21. Null means the constant does not exist in the app \u2014 do not backfill invented numbers.",
+        "pedicab_cost": "leg.dist_m * (1.0 + 3.0 * leg.grade)",
+        "profile_enum": [
+            "Pedicab",
+            "Direct"
+        ],
+        "routing_engine": "custom Dijkstra, route crate, Graph::shortest (crates/route/src/lib.rs:69)",
+        "simulation": null,
+        "turn_penalties": null
+    },
+    "scope": "Route pedicabs: get a trike from A to B on roads a trike can actually ride, flat where possible, no highways. NOT cans, NOT empties, NOT depots.",
+    "vehicle_profile": {
+        "battery": {
+            "start_percent": 100,
+            "drain_per_km_flat_percent": 1,
+            "drain_per_km_uphill_percent": 3
+        },
+        "elevation_penalty": {
+            "note": "Programme rule (task 087), distinct from the existing app's 3.0 grade multiplier in existing_app_mirror.",
+            "over_10_percent_grade": 1.0,
+            "per_5_percent_grade": 0.3,
+            "rule": "+30% cost per 5% grade; +100% cost if grade > 10%"
+        },
+        "forbidden_features": [
+            "highway",
+            "motorway"
+        ],
+        "max_speed_kmh": 20,
+        "max_speed_limit_without_bike_lane_kmh": 60,
+        "max_width_m": 1.0,
+        "turn_penalties": {
+            "avoid_u_turns": true,
+            "max_left_turns_across_traffic": 3,
+            "note": "Task 089: Avoid U-turns, avoid >3 left turns across traffic per route if possible."
+        }
+    },
+    "version": "1.0.0"
+}

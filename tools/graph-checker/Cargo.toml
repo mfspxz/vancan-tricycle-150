@@ -1,0 +1,11 @@
+[package]
+name = "graph-checker"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "graph-checker"
+path = "src/main.rs"

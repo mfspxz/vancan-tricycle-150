@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VanCan Admin - Reassign Lot</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .card { border: 1px solid #ccc; padding: 15px; max-width: 500px; }
+        .field { margin-bottom: 10px; }
+        label { display: block; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 5px; }
+        .btn-submit { background: #007bff; color: white; border: none; padding: 10px; cursor: pointer; }
+        .audit-log { margin-top: 20px; font-family: monospace; font-size: 12px; background: #f4f4f4; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>VanCan Admin: Lot Reassignment</h1>
+    <div class="card">
+        <div class="field">
+            <label>Lot ID</label>
+            <input type="text" id="lotId" placeholder="e.g. LOT-123">
+        </div>
+        <div class="field">
+            <label>Assign to Driver</label>
+            <select id="driverId">
+                <option value="">-- Select Driver --</option>
+                <option value="DRV-001">Driver 001</option>
+                <option value="DRV-002">Driver 002</option>
+                <option value="DRV-003">Driver 003</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Reason for Reassignment</label>
+            <textarea id="reason" rows="3" placeholder="e.g. Driver vehicle breakdown"></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleReassign()">Reassign Lot (SIMULATED)</button>
+    </div>
+
+    <h3>Audit Log</h3>
+    <div id="auditLog" class="audit-log">No reassignment actions yet.</div>
+
+    <script>
+        function handleReassign() {
+            const lotId = document.getElementById('lotId').value;
+            const driverId = document.getElementById('driverId').value;
+            const reason = document.getElementById('reason').value;
+
+            if (!lotId || !driverId || !reason) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            const timestamp = new Date().toISOString();
+            const logEntry = `[${timestamp}] SIMULATED: Lot ${lotId} reassigned to ${driverId}. Reason: ${reason}\n`;
+            
+            const logDiv = document.getElementById('auditLog');
+            if (logDiv.innerText === 'No reassignment actions yet.') {
+                logDiv.innerText = '';
+            }
+            logDiv.innerText = logEntry + logDiv.innerText;
+
+            alert('Reassignment simulated successfully. Check audit log.');
+        }
+    </script>
+</body>
+</html>

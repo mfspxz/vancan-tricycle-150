@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VanCan - Lot Detail</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .lot-header { border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+        .stats-container { display: flex; gap: 20px; margin-bottom: 30px; }
+        .stat-card { 
+            border: 1px solid #ccc; 
+            padding: 15px; 
+            border-radius: 8px; 
+            flex: 1; 
+            text-align: center; 
+        }
+        .stat-value { font-size: 24px; font-weight: bold; display: block; }
+        .stat-label { font-size: 14px; color: #666; }
+        .simulated-badge { 
+            background: #ffeb3b; 
+            padding: 2px 6px; 
+            font-size: 12px; 
+            border-radius: 4px; 
+            font-weight: bold; 
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="lot-header">
+        <h1>Lot Detail <span id="sim-badge" class="simulated-badge">SIMULATED</span></h1>
+        <p>Lot ID: <span id="lot-id">---</span></p>
+    </div>
+
+    <div id="receipt-view" class="hidden">
+        <h3>Bag Counts</h3>
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-label">Estimated (Canner)</span>
+                <span id="est-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Depot Count</span>
+                <span id="depot-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Rejected Count</span>
+                <span id="rejected-count" class="stat-value">0</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="no-receipt-view">
+        <p>No depot receipt available yet. Lot is awaiting processing.</p>
+    </div>
+
+    <script>
+        // Simulation Data - In a real app, this would be a fetch call to the API
+        const MOCK_LOT = {
+            id: "LOT-2025-001",
+            is_simulated: true,
+            estimated_bags: 45,
+            receipt: {
+                depot_bags: 42,
+                rejected_bags: 3,
+                timestamp: "2025-01-15T10:00:00Z"
+            }
+        };
+
+        function loadLotDetail() {
+            document.getElementById('lot-id').textContent = MOCK_LOT.id;
+            
+            if (MOCK_LOT.receipt) {
+                document.getElementById('receipt-view').classList.remove('hidden');
+                document.getElementById('no-receipt-view').classList.add('hidden');
+                
+                document.getElementById('est-count').textContent = MOCK_LOT.estimated_bags;
+                document.getElementById('depot-count').textContent = MOCK_LOT.receipt.depot_bags;
+                document.getElementById('rejected-count').textContent = MOCK_LOT.receipt.rejected_bags;
+            } else {
+                document.getElementById('receipt-view').classList.add('hidden');
+                document.getElementById('no-receipt-view').classList.remove('hidden');
+            }
+        }
+
+        window.onload = loadLotDetail;
+    </script>
+</body>
+</html>

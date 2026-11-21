@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VanCan - Post Lot</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 15px; line-height: 1.5; }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+        input[type="number"], input[type="text"], textarea, select { width: 100%; padding: 8px; box-sizing: border-box; }
+        .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .checkbox-item { display: flex; align-items: center; gap: 8px; }
+        .sim-badge { background: #eee; padding: 2px 5px; font-size: 0.8rem; border: 1px solid #ccc; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; font-size: 1rem; }
+        button:hover { background: #0056b3; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <h1>Post a Lot <span class="sim-badge">SIMULATED</span></h1>
+    
+    <form id="postLotForm">
+        <div class="form-group">
+            <label for="photo">Photo</label>
+            <input type="file" id="photo" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label for="estCount">Estimated Count (items)</label>
+            <input type="number" id="estCount" required min="1" placeholder="e.g. 100">
+        </div>
+
+        <div class="form-group">
+            <label>Container Types</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item"><input type="checkbox" name="type" value="cans"> Cans</div>
+                <div class="checkbox-item"><input type="checkbox" name="type" value="plastic"> Plastic</div>
+                <div class="checkbox-item"><input type="checkbox" name="type" value="glass"> Glass</div>
+                <div class="checkbox-item"><input type="checkbox" name="type" value="tetra"> Tetra</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Location Pin (Lat, Lng)</label>
+            <input type="text" id="location" required placeholder="e.g. 49.2827, -123.1207">
+            <small>Simulation: Enter coordinates to set pickup point.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="window">Pickup Window</label>
+            <select id="window" required>
+                <option value="">Select a window...</option>
+                <option value="morning">Morning (8am - 12pm)</option>
+                <option value="afternoon">Afternoon (12pm - 4pm)</option>
+                <option value="evening">Evening (4pm - 8pm)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" rows="3" placeholder="e.g. Bags are by the side gate..."></textarea>
+        </div>
+
+        <button type="submit">Post Lot (SIMULATED)</button>
+    </form>
+
+    <div id="successMsg" class="hidden">
+        <p style="color: green; font-weight: bold;">SIMULATED: Lot posted successfully to the ledger!</p>
+        <a href="index.html">Return to Dashboard</a>
+    </div>
+
+    <script>
+        document.getElementById('postLotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const types = [];
+            document.querySelectorAll('input[name="type"]:checked').forEach(cb => types.push(cb.value));
+            
+            const formData = {
+                photo: document.getElementById('photo').value,
+                estCount: document.getElementById('estCount').value,
+                types: types,
+                location: document.getElementById('location').value,
+                window: document.getElementById('window').value,
+                notes: document.getElementById('notes').value,
+                is_simulated: true
+            };
+
+            console.log('SIMULATED POST LOT DATA:', formData);
+            
+            this.classList.add('hidden');
+            document.getElementById('successMsg').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VanCan Driver - Depot Receipt</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 20px; cursor: pointer; }
+        button:disabled { cursor: not-allowed; opacity: 0.5; }
+        .sim-label { color: #666; font-style: italic; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>Depot Receipt</h1>
+    <p class="sim-label">SIMULATED: Enter receipt details to confirm delivery. is_simulated=true.</p>
+
+    <div class="form-group">
+        <label for="receipt_id">Receipt ID</label>
+        <input type="text" id="receipt_id" placeholder="Enter Receipt ID" oninput="validateReceipt()">
+    </div>
+
+    <div class="form-group">
+        <label for="depot_count">Depot Count (items accepted)</label>
+        <input type="number" id="depot_count" placeholder="e.g. 48" min="0" oninput="validateReceipt()">
+    </div>
+
+    <div class="form-group">
+        <label for="rejected_count">Rejected Count (items refused)</label>
+        <input type="number" id="rejected_count" placeholder="e.g. 2" min="0" oninput="validateReceipt()">
+    </div>
+
+    <div class="form-group">
+        <label for="total_amount">Total Redeemed (Cents)</label>
+        <input type="number" id="total_amount" placeholder="e.g. 480" oninput="validateReceipt()">
+    </div>
+
+    <input type="hidden" id="is_simulated" value="true">
+
+    <button id="btn-delivered" disabled onclick="markDelivered()">Mark DELIVERED_TO_DEPOT</button>
+
+    <script>
+        function validateReceipt() {
+            const receiptId = document.getElementById('receipt_id').value.trim();
+            const depotCount = document.getElementById('depot_count').value.trim();
+            const rejectedCount = document.getElementById('rejected_count').value.trim();
+            const amount = document.getElementById('total_amount').value.trim();
+            const btn = document.getElementById('btn-delivered');
+
+            // Button is only enabled after all receipt fields are entered.
+            btn.disabled = !(receiptId !== "" && depotCount !== "" && rejectedCount !== "" && amount !== "");
+        }
+
+        function markDelivered() {
+            const receiptId = document.getElementById('receipt_id').value;
+            const depotCount = document.getElementById('depot_count').value;
+            const rejectedCount = document.getElementById('rejected_count').value;
+            const amount = document.getElementById('total_amount').value;
+
+            console.log("SIMULATED DEPOT RECEIPT:", {
+                receipt_id: receiptId,
+                depot_count: depotCount,
+                rejected_count: rejectedCount,
+                total_redeemed_cents: amount,
+                is_simulated: true
+            });
+            alert(`SIMULATED: Lot marked DELIVERED_TO_DEPOT\nReceipt: ${receiptId}\nDepot: ${depotCount}, Rejected: ${rejectedCount}\nAmount: ${amount}c`);
+            // In a real app, this would call the state machine via API (PICKED_UP -> DEPOT_RECEIPT_ENTERED).
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

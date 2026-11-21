@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VanCan - Canner Payout</title>
+</head>
+<body>
+    <h1>Your Payout (SIMULATED)</h1>
+    <div id="payout-container">
+        <p>Total Redeemed: <span id="total">0</span>¢</p>
+        <p>Your Share (69%): <span id="canner-share">0</span>¢</p>
+        <p>Driver Share (21%): <span id="driver-share">0</span>¢</p>
+        <p>VanCan Fee (10%): <span id="vancan-share">0</span>¢</p>
+    </div>
+    <script>
+        // Data precomputed by Rust split_payout logic
+        // Example: Total 1000c -> Canner 690, Driver 210, VanCan 100
+        const payout = {
+            total: 1000,
+            canner: 690,
+            driver: 210,
+            vancan: 100
+        };
+        document.getElementById('total').textContent = payout.total;
+        document.getElementById('canner-share').textContent = payout.canner;
+        document.getElementById('driver-share').textContent = payout.driver;
+        document.getElementById('vancan-share').textContent = payout.vancan;
+    </script>
+</body>
+</html>

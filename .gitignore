@@ -1,0 +1,8 @@
+target/
+node_modules/
+driver/logs/
+driver/state/
+*.log
+.env
+.DS_Store
+__pycache__/
